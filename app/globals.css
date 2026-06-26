@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0a0e17;
+  --color-card: #111827;
+  --color-border: #1e293b;
+  --color-accent: #3b82f6;
+  --color-up: #ef4444;
+  --color-down: #22c55e;
+  --color-muted: #475569;
+  --color-dim: #64748b;
+  --color-normal: #94a3b8;
+  --color-text: #e0e6ed;
+  --color-bright: #e2e8f0;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  min-height: 100vh;
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-card);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-dim);
+}
+
+/* 数字等宽 */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
