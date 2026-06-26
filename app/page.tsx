@@ -84,11 +84,11 @@ export default function Page() {
       const json = await res.json();
       if (json.error) throw new Error(json.error);
       const list: Sector[] = (json.data?.diff || []).map((item: Record<string, number | string>) => {
-        const obj = {} as Sector;
+        const obj: Record<string, number | string> = {};
         for (const [fk, name] of Object.entries(FIELD_MAP)) {
           obj[name] = (item[fk] as number) || 0;
         }
-        return obj;
+        return obj as unknown as Sector;
       });
       setData(list);
       setUpdateTime(new Date().toLocaleTimeString("zh-CN"));
@@ -122,9 +122,9 @@ export default function Page() {
 
   // 前端二次排序（保险，API 已排序）
   const sorted = useMemo(() => {
-    const prop = FIELD_MAP[sortField];
+    const prop = FIELD_MAP[sortField] as keyof Sector;
     return [...data].sort((a, b) =>
-      sortDesc ? b[prop] - a[prop] : a[prop] - b[prop]
+      sortDesc ? (b[prop] as number) - (a[prop] as number) : (a[prop] as number) - (b[prop] as number)
     );
   }, [data, sortField, sortDesc]);
 
